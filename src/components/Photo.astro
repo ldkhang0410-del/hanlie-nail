@@ -1,0 +1,53 @@
+---
+import { Image, getImage } from "astro:assets";
+
+interface Props {
+  img: ImageMetadata;
+  alt?: string;
+  widths?: number[];
+  sizes?: string;
+  loading?: "eager" | "lazy";
+  delay?: number; // độ trễ hiện dần (ms) để tạo hiệu ứng so le
+  ratio?: string; // aspect-ratio cố định, vd "4 / 3"; bỏ trống = giữ tỉ lệ gốc (masonry)
+  dir?: "up" | "left" | "right"; // hướng lật khi cuộn tới
+}
+
+const {
+  img,
+  alt = "Mẫu nail",
+  widths = [300, 500, 700],
+  sizes = "(max-width: 600px) 50vw, 25vw",
+  loading = "lazy",
+  delay = 0,
+  ratio,
+  dir = "up",
+} = Astro.props;
+
+// Bản lớn cho lightbox (tạo sẵn lúc build).
+const full = await getImage({ src: img, width: 1600, format: "webp" });
+
+const style = [
+  delay ? `transition-delay:${delay}ms` : "",
+  ratio ? `aspect-ratio:${ratio}` : "",
+]
+  .filter(Boolean)
+  .join(";");
+---
+
+<button
+  class={`lb-item reveal reveal-flip-${dir}`}
+  type="button"
+  data-full={full.src}
+  aria-label={alt}
+  style={style}
+>
+  <div class={`flip-card ${ratio ? "fixed" : ""}`}>
+    <div class="flip-front">
+      <Image src={img} alt={alt} widths={widths} sizes={sizes} loading={loading} />
+    </div>
+    <div class="flip-back" aria-hidden="true">
+      <span class="heart">♥</span>
+      <span class="see">Xem ảnh</span>
+    </div>
+  </div>
+</button>

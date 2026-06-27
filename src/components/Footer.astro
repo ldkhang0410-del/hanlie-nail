@@ -1,0 +1,64 @@
+---
+// Footer: liên hệ. TODO: thêm Facebook nếu có.
+const brand = "Nail By Hanlie";
+const year = new Date().getFullYear();
+
+const contacts = [
+  { label: "Instagram", href: "https://instagram.com/hwanyie_" },
+  { label: "Zalo", href: "https://zalo.me/0347380094" },
+  { label: "0347 380 094", href: "tel:+84347380094" },
+];
+---
+
+<footer class="site-footer" id="contact">
+  <div class="container footer-inner">
+    <div class="footer-brand">{brand}</div>
+    <nav class="footer-links">
+      {
+        contacts.map((c) => (
+          <a href={c.href} target="_blank" rel="noopener noreferrer">
+            {c.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="footer-copy">© {year} {brand}. Portfolio nail.</div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding: 56px 0;
+  }
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+  }
+  .footer-brand {
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+  }
+  .footer-links a {
+    font-weight: 600;
+    color: var(--muted);
+    transition: color 0.18s ease;
+  }
+  .footer-links a:hover {
+    color: var(--fg);
+  }
+  .footer-copy {
+    font-size: 13px;
+    color: var(--muted);
+  }
+</style>

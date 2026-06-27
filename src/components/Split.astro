@@ -1,0 +1,73 @@
+---
+import Photo from "./Photo.astro";
+
+interface Props {
+  imgs: ImageMetadata[];
+  label?: string;
+  title: string;
+  body: string;
+  reverse?: boolean;
+}
+
+const { imgs, label = "Phong cách", title, body, reverse = false } = Astro.props;
+---
+
+<div class={`split ${reverse ? "rev" : ""}`}>
+  <div class="split-text reveal">
+    <p class="label">{label}</p>
+    <h2 class="split-title">{title}</h2>
+    <p class="split-body">{body}</p>
+  </div>
+  <div class="split-stack">
+    {
+      imgs.map((img, i) => (
+        <Photo
+          img={img}
+          delay={i * 120}
+          dir={i % 2 === 0 ? "right" : "left"}
+          ratio="4 / 3"
+          widths={[400, 700]}
+          sizes="(max-width: 800px) 100vw, 42vw"
+        />
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .split {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .split.rev {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+  .split.rev .split-text {
+    order: 2;
+  }
+  .split-title {
+    font-size: clamp(28px, 4vw, 44px);
+    margin: 12px 0 18px;
+  }
+  .split-body {
+    color: var(--muted);
+    font-size: 17px;
+    margin: 0;
+  }
+  .split-stack {
+    display: grid;
+    gap: var(--gap);
+  }
+  @media (max-width: 800px) {
+    .split,
+    .split.rev {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .split.rev .split-text {
+      order: 0;
+    }
+  }
+</style>

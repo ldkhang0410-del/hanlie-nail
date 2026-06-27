@@ -1,0 +1,13 @@
+# build output
+dist/
+# dependencies
+node_modules/
+# astro
+.astro/
+# environment
+.env
+.env.production
+# brainstorm scratch
+.superpowers/
+# macOS
+.DS_Store

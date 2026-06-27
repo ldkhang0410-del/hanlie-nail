@@ -1,0 +1,51 @@
+---
+import Photo from "./Photo.astro";
+
+interface Props {
+  imgs: ImageMetadata[];
+  eager?: boolean;
+}
+
+const { imgs, eager = false } = Astro.props;
+
+// Gán hướng lật xen kẽ cho từng ảnh.
+const dirs = ["up", "left", "right"] as const;
+---
+
+<div class="masonry">
+  {
+    imgs.map((img, i) => (
+      <div class="masonry-item">
+        <Photo
+          img={img}
+          delay={(i % 4) * 90}
+          dir={dirs[i % dirs.length]}
+          loading={eager && i < 4 ? "eager" : "lazy"}
+          widths={[300, 500, 700]}
+          sizes="(max-width: 600px) 50vw, (max-width: 1000px) 33vw, 25vw"
+        />
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .masonry {
+    column-count: 4;
+    column-gap: var(--gap);
+  }
+  .masonry-item {
+    break-inside: avoid;
+    margin-bottom: var(--gap);
+  }
+  @media (max-width: 1000px) {
+    .masonry {
+      column-count: 3;
+    }
+  }
+  @media (max-width: 600px) {
+    .masonry {
+      column-count: 2;
+    }
+  }
+</style>

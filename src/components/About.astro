@@ -1,0 +1,62 @@
+---
+import { Image } from "astro:assets";
+import portrait from "../assets/nail/z7854210578392_5886928c7d7cfe23d44416c364ad1a4b.jpg";
+
+// TODO: chỉnh lại lời giới thiệu cho đúng chất của bạn.
+const name = "Hanlie";
+const paragraphs = [
+  "Xin chào! Mình là Hanlie, thợ nail với niềm đam mê tạo nên những bộ móng vừa tinh tế vừa hợp gu từng khách.",
+  "Mỗi mẫu nail là một tác phẩm nhỏ — từ tông màu, độ bóng đến từng chi tiết vẽ tay đều được làm tỉ mỉ. Cảm ơn bạn đã ghé xem portfolio của mình!",
+];
+---
+
+<section class="section about" id="about">
+  <div class="container about-grid">
+    <div class="about-photo reveal">
+      <Image
+        src={portrait}
+        alt={`Ảnh giới thiệu ${name}`}
+        widths={[400, 700]}
+        sizes="(max-width: 800px) 100vw, 40vw"
+      />
+    </div>
+    <div class="about-text reveal">
+      <p class="label">Giới thiệu</p>
+      <h2 class="about-name">{name}</h2>
+      {paragraphs.map((p) => <p class="about-p">{p}</p>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    border-top: 1px solid var(--line);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .about-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: 4 / 5;
+  }
+  .about-name {
+    font-size: clamp(30px, 4vw, 46px);
+    margin: 12px 0 20px;
+  }
+  .about-p {
+    color: var(--muted);
+    font-size: 17px;
+    margin: 0 0 16px;
+  }
+  @media (max-width: 800px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+</style>

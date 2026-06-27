@@ -1,0 +1,104 @@
+---
+import { Image, getImage } from "astro:assets";
+
+interface Props {
+  imgs: ImageMetadata[];
+}
+
+const { imgs } = Astro.props;
+const fulls = await Promise.all(
+  imgs.map((img) => getImage({ src: img, width: 1600, format: "webp" }))
+);
+---
+
+<div class="marquee">
+  <div class="track">
+    {/* Ảnh thật — bấm mở lightbox, hover lật */}
+    {
+      imgs.map((img, i) => (
+        <button class="lb-item m-cell" type="button" data-full={fulls[i].src} aria-label="Mẫu nail">
+          <div class="flip-card fixed">
+            <div class="flip-front">
+              <Image src={img} alt="Mẫu nail" widths={[300, 500]} sizes="240px" loading="lazy" />
+            </div>
+            <div class="flip-back" aria-hidden="true">
+              <span class="heart">♥</span>
+              <span class="see">Xem ảnh</span>
+            </div>
+          </div>
+        </button>
+      ))
+    }
+    {/* Bản sao để cuộn liền mạch — không bấm được, ẩn với trình đọc màn hình & lightbox */}
+    {
+      imgs.map((img) => (
+        <div class="m-cell clone" aria-hidden="true">
+          <Image src={img} alt="" widths={[300, 500]} sizes="240px" loading="lazy" />
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .marquee {
+    overflow: hidden;
+    width: 100%;
+    padding: 8px 0;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 6%,
+      #000 94%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 6%,
+      #000 94%,
+      transparent
+    );
+  }
+  .track {
+    display: flex;
+    gap: var(--gap);
+    width: max-content;
+    animation: marquee 60s linear infinite;
+  }
+  .marquee:hover .track {
+    animation-duration: 140s; /* chậm lại khi hover */
+  }
+  .m-cell {
+    flex: 0 0 auto;
+    width: clamp(180px, 24vw, 280px);
+    aspect-ratio: 3 / 4;
+  }
+  /* bản sao (clone): ảnh tĩnh, bo góc */
+  .m-cell.clone {
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .m-cell.clone :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      animation: none;
+    }
+  }
+</style>
