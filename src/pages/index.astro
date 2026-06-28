@@ -1,9 +1,10 @@
 ---
+import "@fontsource/cinzel/400.css";
+import "@fontsource/cinzel/700.css";
 import "../styles/global.css";
 import { images } from "../data/images";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
-import FeatureImage from "../components/FeatureImage.astro";
 import MasonryGrid from "../components/MasonryGrid.astro";
 import Marquee from "../components/Marquee.astro";
 import Split from "../components/Split.astro";
@@ -12,8 +13,7 @@ import Footer from "../components/Footer.astro";
 import Lightbox from "../components/Lightbox.astro";
 
 // Phân bổ 30 ảnh ra các khúc (xem spec).
-const feature = images[0];
-const masonry1 = images.slice(1, 9); // 8 ảnh
+const masonry1 = images.slice(0, 9); // 9 ảnh
 const marquee = images.slice(9, 19); // 10 ảnh
 const splitImgs = images.slice(19, 21); // 2 ảnh
 const masonry2 = images.slice(21, 30); // 9 ảnh
@@ -47,13 +47,8 @@ const description =
     <main>
       <Hero />
 
-      <!-- Khúc 2: ảnh lớn statement (parallax) -->
-      <section id="gallery" class="feature-wrap reveal">
-        <FeatureImage img={feature} eager />
-      </section>
-
-      <!-- Khúc 3: lưới so le -->
-      <section class="section">
+      <!-- Khúc 2: lưới so le -->
+      <section id="gallery" class="section">
         <div class="container">
           <p class="label reveal">Mẫu nail</p>
           <h2 class="block-title reveal">Bộ sưu tập</h2>
@@ -69,7 +64,10 @@ const description =
       </section>
 
       <!-- Khúc 5: split 2 cột -->
-      <section class="section">
+      <section class="section rest">
+        <div class="liquid-bg liquid-bg--soft" aria-hidden="true">
+          <span class="liquid-bg__shine"></span>
+        </div>
         <div class="container">
           <Split
             imgs={splitImgs}
@@ -144,13 +142,18 @@ const description =
     font-size: clamp(32px, 5vw, 56px);
     margin: 10px 0 40px;
   }
-  .feature-wrap {
-    margin: 0;
-  }
   .strip-wrap {
     padding: 8px 0 16px;
   }
   .section {
     padding: 80px 0;
+  }
+  .rest {
+    position: relative;
+    overflow: hidden;
+  }
+  .rest .container {
+    position: relative;
+    z-index: 1;
   }
 </style>
